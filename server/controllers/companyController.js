@@ -59,7 +59,7 @@ export const loginCompany = async (req,res) =>{
     try {
         const company = await Company.findOne({email})
 
-        if(bcrypt.compare(password, company.password)){
+        if( await bcrypt.compare(password, company.password)){
     res.json({
         success:true,
         company:{
@@ -131,9 +131,13 @@ try {
 
     const jobs = await Job.find({companyId})
 
-    //(ToDo) Adding No. of applicants info in data
+    // Adding No. of applicants info in data
+  const jobsData = await Promise.all(jobs.map(async (job) => {
+     const applicants = await JobApplication.find({jobid: job._id})
+     return {...job.toObject(),applicants:applicants.length}
+  }))
 
-    res.json({success:true, jobsData: jobs})
+    res.json({success:true, jobsData})
 
 
 } catch (error) {

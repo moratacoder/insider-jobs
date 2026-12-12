@@ -3,7 +3,7 @@ import { assets } from '../assets/assets'
 import { useClerk, UserButton, useUser } from '@clerk/react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
-
+import { Link } from 'react-router-dom'
 const Navbar = () => {
 
 const {openSignIn } = useClerk()
