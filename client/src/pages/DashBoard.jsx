@@ -74,7 +74,7 @@ const DashBoard = () => {
                     </ul>
                 </div>
 
-                <div className='flex-1 p-4'>
+                <div className='flex-1 p-2 sm:p-5'>
                     <Outlet />
                 </div>
             </div>

@@ -6,7 +6,7 @@ const router = express.Router();
 
 
 //Get user data
-router.get('./user', getUserData)
+router.get('/user', getUserData)
 
 //Apply for a job
 router.post('/apply',applyForJob)

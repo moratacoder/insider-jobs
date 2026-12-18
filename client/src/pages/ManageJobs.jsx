@@ -3,12 +3,15 @@ import moment from 'moment'
 import { manageJobsData } from '../assets/assets'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
+import { toast } from 'react-toastify'
+import axios from 'axios'
+import Loading from '../components/Loading'
 
 const ManageJobs = () => {
 
-  const navigate = useNavigate()
+  const navigate = useNavigate()  
 
-  const [jobs, setJobs] = useState([])
+  const [jobs, setJobs] = useState(false)
 
   const { backendUrl, companyToken } = useContext(AppContext)
 
@@ -17,7 +20,7 @@ const ManageJobs = () => {
     try {
 
       const { data } = await axios.get(backendUrl + '/api/company/list-jobs',
-        { headers: { rtoken: companyToken } }
+        { headers: { token: companyToken } }
       )
 
       if(data.success){
@@ -57,9 +60,13 @@ const ManageJobs = () => {
     }
   },[companyToken])
 
-  return (
+  return jobs ? jobs.length === 0 ? (
+  <div className='flex items-center justify-center h-[70vh'>
+    <p className='text-xl sm:text-2xl'>No jobs Available or posted</p>
+  </div>
+  ):(
     <div className='container p-4 max-w-5xl'>
-      <div overflow-x-auto>
+      <div className='overflow-x-auto' >
         <table className='min-w-full bg-white border border-gray-200 max-sm:text-sm'>
           <thead>
             <tr>
@@ -73,14 +80,14 @@ const ManageJobs = () => {
           </thead>
           <tbody>
             {jobs.map((job, index) => (
-              <tr key={index} className='text-gray-700'>
+              <tr key={job._id} className='text-gray-700'>
                 <td className='py-2 px-4 border-b max-sm:hidden'>{index + 1}</td>
                 <td className='py-2 px-4 border-b'>{job.title}</td>
                 <td className='py-2 px-4 border-b max-sm:hidden'>{moment(job.date).format('ll')}</td>
                 <td className='py-2 px-4 border-b max-sm:hidden'>{job.location}</td>
                 <td className='py-2 px-4 border-b text-center'>{job.applicants}</td>
                 <td className='py-2 px-4 border-b'>
-                  <input onChange={()=> changeJobVisibility(job._id)} className='scale-125 ml-4' type='checkbox'checked={job.visible} />
+                  <input onChange={()=> changeJobVisibility(job._id)} className='scale-125 ml-4' type='checkbox' checked={job.visible} />
                 </td>
 
               </tr>
@@ -93,7 +100,7 @@ const ManageJobs = () => {
       </div>
     </div>
 
-  )
+  ) : <Loading />
 }
 
 export default ManageJobs

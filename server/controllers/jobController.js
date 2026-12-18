@@ -34,6 +34,7 @@ try {
             message: 'job not found'
         })
     }
+    res.json({success:true, job})
 } catch (error) {
     res.json({success:false, message:error.message})
 }

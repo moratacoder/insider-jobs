@@ -18,9 +18,9 @@ const router = express.Router();
 //register company
 router.post('/register',upload.single('image'), registerCompany)
 
-upload
+
 //company login
-router.post('/login',protectCompany, loginCompany)
+router.post('/login', loginCompany)
 
 //post a job
 router.post('/post-job', protectCompany, postJob)
@@ -29,7 +29,7 @@ router.post('/post-job', protectCompany, postJob)
 router.get('/company',protectCompany, getCompanyData)
 
 //Get Application data of company
-router.get('/applicants', getCompanyJobApplicants)
+router.get('/applicants',protectCompany, getCompanyJobApplicants)
 
 //get company job list
 router.get('/list-jobs',protectCompany, getCompanyPostedJobs)
@@ -40,6 +40,8 @@ router.post('/change-status',protectCompany, changeJobApplicationsStatus)
 //change application visibility
 
 
-export default router;
 router.post('/change-visibility',protectCompany, changeVisibility)
+
+export default router;
+
 

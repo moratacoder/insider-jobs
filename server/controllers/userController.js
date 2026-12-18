@@ -2,6 +2,8 @@ import { getAuth } from "@clerk/express"
 import Job from "../models/job.js"
 import JobApplication from "../models/jobApplication.js"
 import { v2 as cloudinary} from "cloudinary"
+import User from '../models/user.js'
+
 
 
 
@@ -10,14 +12,14 @@ export const getUserData = async (req ,res)=>{
     const userId = req.auth.userId
 
     try {
-        const user = await  User.findbyId(userId)
+        const user = await  User.findById(userId)   
 
         if(!user){
             return res.json({success:false, message: 'User not found!'})
 
-            res.json({success:true, user})
 
         }
+            res.json({success:true, user})
         
     } catch (error) {
         res.json({success:false,message:error.message})
@@ -43,6 +45,7 @@ export const applyForJob = async (req , res)=>{
         return res.json({success:false, message:'job not found'})
        }
        await JobApplication.create({
+        jobId,
         companyId:jobData.companyId,
         userId,
         date: Date.now()
@@ -80,9 +83,9 @@ export const updateUserResume = async (req, res)=>{
     try {
         const userId = req.auth.userId
 
-        const resumeFile = req.resumeFile
+        const resumeFile = req.file
 
-        const userData = await User.findbyId(userId)
+        const userData = await User.findById(userId)
 
         if(resumeFile){
             const resumeUpload = await cloudinary.uploader.upload(resumeFile.path)
